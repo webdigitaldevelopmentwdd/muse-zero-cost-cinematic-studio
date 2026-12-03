@@ -1,0 +1,3 @@
+# Bridge client dependencies (Muse VM side only).
+# Notebook dependencies are installed inside the Kaggle notebooks themselves.
+requests>=2.31

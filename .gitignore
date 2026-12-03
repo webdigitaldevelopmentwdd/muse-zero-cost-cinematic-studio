@@ -1,0 +1,78 @@
+# Muse Zero-Cost Cinematic Studio — .gitignore
+# Rule: code only. Never commit weights, generated media, secrets, or tunnel URLs.
+# NOTE: .gitignore cannot filter by file size. Any file over ~50 MB must be
+# kept out by hand — if a large file is ever staged by accident, unstage it
+# before committing. Generated media is excluded by extension below.
+
+# --- Model weights (18.1 GB for the 5B set; never commit) ---
+*.safetensors
+*.gguf
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# --- Generated media (outputs live in output/ and audio/, never in git) ---
+*.mp4
+*.webm
+*.mov
+*.mkv
+*.webp
+*.gif
+*.png
+*.jpg
+*.jpeg
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.m4a
+# (characters/doctor_doom/doom_reference.webp is the one deliberate exception:
+# it is a small reference still, not a weight. Force-add it with `git add -f`
+# if it is ever removed, and never add other media files.)
+!characters/doctor_doom/doom_reference.webp
+
+# --- Generated output directories (keep the .gitkeep markers) ---
+output/*
+!output/.gitkeep
+audio/narration/*
+!audio/narration/.gitkeep
+audio/music/*
+!audio/music/.gitkeep
+audio/sound_effects/*
+!audio/sound_effects/.gitkeep
+
+# --- Secrets, credentials, tunnel URLs (the tunnel URL is a credential) ---
+.env
+.env.*
+*.env
+*credentials*
+*secret*
+*.pem
+*.key
+tunnel_url.txt
+**/tunnel*.txt
+**/*tunnel_url*
+auth_token.txt
+**/.studio-secrets/
+
+# --- Checkpoints that may contain a tunnel URL ---
+# (notebook checkpoints must never store the URL value — see the notebooks)
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
